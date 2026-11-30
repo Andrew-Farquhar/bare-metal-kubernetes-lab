@@ -71,6 +71,8 @@ The router advertises the home LAN subnet, with UFW restricting forwarded traffi
 
 This approach avoids exposing services directly to the public internet while keeping remote access configuration centralised and relatively simple to maintain.
 
+# Secrets Encryption at Rest
 
+Secrets are encrypted at rest in etcd using the SecretBox encryption provider. This was implemented to provide an additional layer of protection for sensitive cluster data ensuring that Secrets are not stored in plaintext within the etcd datastore. The same encryption key is configured across all three control-plane nodes, with the identity provider retained as a fallback for reading any unencrypted data.
 
 
