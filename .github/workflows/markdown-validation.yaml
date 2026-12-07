@@ -23,4 +23,3 @@ jobs:
 
       - name: Validate Markdown
         run: markdownlint-cli2 "**/*.md"
-
