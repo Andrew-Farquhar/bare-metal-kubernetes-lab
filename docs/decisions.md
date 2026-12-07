@@ -75,4 +75,10 @@ This approach avoids exposing services directly to the public internet while kee
 
 Secrets are encrypted at rest in etcd using the SecretBox encryption provider. This was implemented to provide an additional layer of protection for sensitive cluster data ensuring that Secrets are not stored in plaintext within the etcd datastore. The same encryption key is configured across all three control-plane nodes, with the identity provider retained as a fallback for reading any unencrypted data.
 
+# Lack of TLS Termination
 
+TLS Termination was originally in scope for the project, with the intention of using HTTPS connections between applications and the Gateway API (Traefik). This particular part of the project has now been scrapped and removed from Phase 2's targets. This decision was taken purely because TLS Termination does not provide any massive benefit in the project's current form. 
+
+Given that access outwith the LAN is handled by Tailscale and is encrypted via wireguard, combined with the fact that connections via the LAN are reasonably private and the applications are not publicy exposed while also considering that the only viable options to implement TLS termination include either using a private CA (which would result in any device trying to access an application requiring a CA cert to be installed) or paying out of pocket for a privately owned domain, the additional effort and friction makes this an unattractive addition. 
+
+It's likely that in future I will configure TLS termination using a private CA for one single application that I only intend to interact with via a browser on my workstation, which would keep the scope really small while allowing me to learn and implement a core feature of this kind of platform. 

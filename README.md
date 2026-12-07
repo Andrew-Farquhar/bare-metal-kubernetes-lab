@@ -110,7 +110,6 @@ Phase 2 - Ingress, networking and first real workloads
 - [x] Deploy Gateway API and Traefik for ingress
 - [x] Route a test application by hostname through a Gateway and HTTPRoute
 - [x] Configure DNS so application hostnames resolve without manual Host headers
-- [ ] Add HTTPS / TLS termination
 - [x] Configure a Longhorn backup target on the NAS and test a restore
 - [x] Move Pi-hole into the cluster
 - [x] Deploy the first real application workload
