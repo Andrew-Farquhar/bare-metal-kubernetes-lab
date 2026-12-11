@@ -2,37 +2,43 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: adventurelog-secret
+  namespace: apps
 type: Opaque
 stringData:
   postgres-password: change-me
-  django-secret-key: change-me-to-a-long-random-string
+  django-secret-key: change-me-to-a-long-random-string #sets values in encrypted secret
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: adventurelog-db-pvc
+  namespace: apps
 spec:
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 1Gi
+  storageClass: longhorn
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: adventurelog-media-pvc
+  namespace: apps
 spec:
   accessModes:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 5Gi
+  storageClass: longhorn
 ---
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: adventurelog-db
+  namespace: apps
 spec:
   serviceName: adventurelog-db
   replicas: 1
@@ -57,7 +63,7 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: adventurelog-secret
+                  name: adventurelog-secret #pulls values from encrypted secret
                   key: postgres-password
           volumeMounts:
             - name: db-data
@@ -76,6 +82,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: adventurelog-db
+  namespace: apps
 spec:
   selector:
     app: adventurelog-db
@@ -88,6 +95,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: adventurelog
+  namespace: apps
 spec:
   replicas: 1
   selector:
@@ -138,6 +146,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: adventurelog
+  namespace: apps
 spec:
   selector:
     app: adventurelog
@@ -146,19 +155,18 @@ spec:
       port: 80
       targetPort: 80
 ---
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
   name: adventurelog
+  namespace: apps
 spec:
+  parentRefs:
+    - name: traefik-gateway
+      namespace: traefik
+  hostnames:
+    - adventurelog.home
   rules:
-    - host: adventurelog.example.com
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: adventurelog
-                port:
-                  number: 80
+    - backendRefs:
+        - name: adventurelog
+          port: 80
