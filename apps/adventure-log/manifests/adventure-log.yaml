@@ -6,7 +6,7 @@ metadata:
 type: Opaque
 stringData:
   postgres-password: change-me
-  django-secret-key: change-me-to-a-long-random-string #sets values in encrypted secret
+  django-secret-key: change-me-to-a-long-random-string 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
