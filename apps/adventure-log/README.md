@@ -1,3 +1,0 @@
-# Adventure-log is yet to be deployed...
-
-The manifest is still being created. 
