@@ -120,7 +120,7 @@ Phase 3 - Deploy planned workloads
 - [x] Immich
 - [x] Mealie
 - [ ] Wanderer
-- [ ] AdventureLog
+- [x] AdventureLog
 - [ ] Home Assistant
 - [x] Paperless-ngx
 - [x] Plex
