@@ -6,7 +6,7 @@ metadata:
 type: Opaque
 stringData:
   postgres-password: change-me
-  django-secret-key: change-me-to-a-long-random-string 
+  django-secret-key: change-me-to-a-long-random-string
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -19,7 +19,7 @@ spec:
   resources:
     requests:
       storage: 1Gi
-  storageClass: longhorn
+  storageClassName: longhorn
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -32,7 +32,7 @@ spec:
   resources:
     requests:
       storage: 5Gi
-  storageClass: longhorn
+  storageClassName: longhorn
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -56,6 +56,8 @@ spec:
           ports:
             - containerPort: 5432
           env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
             - name: POSTGRES_DB
               value: database
             - name: POSTGRES_USER
@@ -126,7 +128,7 @@ spec:
             - name: PGHOST
               value: adventurelog-db
             - name: SITE_URL
-              value: https://adventurelog.example.com
+              value: http://adventurelog.home
           volumeMounts:
             - name: media
               mountPath: /code/media
