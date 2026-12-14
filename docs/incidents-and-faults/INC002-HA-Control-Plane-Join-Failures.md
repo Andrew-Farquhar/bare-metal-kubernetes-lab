@@ -1,4 +1,5 @@
 # Incident Description:
+
 - Date: 03/10/2026
 - State: Resolved
 
@@ -20,7 +21,7 @@ The original cluster state was completely reset and rebuilt using the amended ar
 
 # Impact:
 
-The incident prevented the planned HA control-plane build from completing. 
+The incident prevented the planned HA control-plane build from completing.
 
 The first control-plane node was also impacted as etcd quorum issues from the failed join attempt caused etcd on node01 (the first control-plane) to enter a crash-loop. This in turn caused node01's API server to enter a crash loop.
 
@@ -52,7 +53,7 @@ HAProxy        :6443
 
 kube-apiserver :6443
 
-The subsequent bind-address workaround attempted to solve the symptom rather than the architectural problem and had successfully allowed for the first control-plane to initialise. When a second control-plane attempted to join though, it inherited the bind-address configuration from node01. kubeadm join --control-plane builds node02's kube-apiserver manifest from that ConfigMap not from node02's local file. advertiseAddress is set per node in JoinConfiguration, but bind-address was not, so node02 received --bind-address=192.168.1.230. node02 has no interface with that address so kube-apiserver couldn't bind and exited on startup and entered a CrashLoopBackOff state. 
+The subsequent bind-address workaround attempted to solve the symptom rather than the architectural problem and had successfully allowed for the first control-plane to initialise. When a second control-plane attempted to join though, it inherited the bind-address configuration from node01. kubeadm join --control-plane builds node02's kube-apiserver manifest from that ConfigMap not from node02's local file. advertiseAddress is set per node in JoinConfiguration, but bind-address was not, so node02 received --bind-address=192.168.1.230. node02 has no interface with that address so kube-apiserver couldn't bind and exited on startup and entered a CrashLoopBackOff state.
 
 # Resolution & Recovery:
 
@@ -71,6 +72,7 @@ controlPlaneEndpoint: "192.168.1.240:8443"
 networking: 
   podSubnet: "10.244.0.0/16"
 ```
+
 The API server no longer required the previous bind-address configuration.
 
 The affected control-plane nodes were reset and stale Kubernetes state was removed.
@@ -84,6 +86,7 @@ The second and third control-plane nodes were then joined through:
 192.168.1.240:8443
 
 The config for the second and third control-planes were also amended as during the failed join attempt it was observed that the ```InitConfiguration``` and ```ClusterConfiguration``` documents were ignored when joining. This meant that the remaining configurations were simplified to:
+
 ```yaml
 apiVersion: kubeadm.k8s.io/v1beta4
 kind: JoinConfiguration
@@ -117,13 +120,13 @@ controlPlaneEndpoint = stable endpoint clients use to reach the cluster
 kube-apiserver :6443 = API server's local listening port
 HAProxy :8443 = proxy entry point
 
-2. A configuration workaround obscured the underlying problem
+1. A configuration workaround obscured the underlying problem
 
 The API server bind-address configuration was introduced to work around the port conflict.
 
 This increased complexity without addressing the actual architectural issue.
 
-3. HAProxy was running on the control-plane nodes
+1. HAProxy was running on the control-plane nodes
 
 Because HAProxy and kube-apiserver shared the same hosts, their listening ports needed to be explicitly separated.
 
@@ -133,7 +136,3 @@ Because HAProxy and kube-apiserver shared the same hosts, their listening ports 
 - Fix architecture rather than chasing symptoms. The bind-address workaround added complexity.
 - Rebuilding can be faster than repairing a broken cluster state.
 - kubeadm init and kubeadm join use different configuration objects. InitConfiguration and ClusterConfiguration are used during initial cluster creation, while control-plane joins use JoinConfiguration.
-
-
-
-

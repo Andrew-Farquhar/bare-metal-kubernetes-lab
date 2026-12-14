@@ -1,9 +1,9 @@
 # Why Debian 13?
 
-Debian 13 was installed as the base OS for the Kubernetes nodes to provide a minimal but stable Linux environment while allowing the cluster components to be configured manually for learning purposes. Purpose built 'Kubernetes' Linux distributions were considered, however, these typically include out of the box configurations that would have hindered learning. 
-Given Debian's reputation for reliability, this distribution also provides some assurance that the OS is less likely to be the root cause of faults. 
+Debian 13 was installed as the base OS for the Kubernetes nodes to provide a minimal but stable Linux environment while allowing the cluster components to be configured manually for learning purposes. Purpose built 'Kubernetes' Linux distributions were considered, however, these typically include out of the box configurations that would have hindered learning.
+Given Debian's reputation for reliability, this distribution also provides some assurance that the OS is less likely to be the root cause of faults.
 
-# Why one filesystem? 
+# Why one filesystem?
 
 The nodes are configured to use one filesystem as opposed to separate partitions for /var and /srv. This decision may be reversed in future iterations but for the moment this configuration provides a Linux environment that is familiar, allowing for deeper focus on Kubernetes.
 
@@ -43,7 +43,7 @@ Gateway API was chosen over Traefik-specific tooling so that application routing
 
 # Why Longhorn for persistent storage?
 
-Implemented Longhorn for persistent storage to allow for stateful pods to be able to move between nodes without losing data and thus keeping in line with the HA approach to the cluster by avoiding tying application storage to any individual node. Longhorn also provides replicated block storage within the cluster and allows for backups to be create which can be stored on the NAS. 
+Implemented Longhorn for persistent storage to allow for stateful pods to be able to move between nodes without losing data and thus keeping in line with the HA approach to the cluster by avoiding tying application storage to any individual node. Longhorn also provides replicated block storage within the cluster and allows for backups to be create which can be stored on the NAS.
 
 Restricted Longhorn to 2 replicas and set configuration to only create default storage disks on labelled nodes (worker nodes in this case). Avoids resource contention on control-plane nodes with etcd.
 
@@ -77,8 +77,8 @@ Secrets are encrypted at rest in etcd using the SecretBox encryption provider. T
 
 # Lack of TLS Termination
 
-TLS Termination was originally in scope for the project, with the intention of using HTTPS connections between applications and the Gateway API (Traefik). This particular part of the project has now been scrapped and removed from Phase 2's targets. This decision was taken purely because TLS Termination does not provide any massive benefit in the project's current form. 
+TLS Termination was originally in scope for the project, with the intention of using HTTPS connections between applications and the Gateway API (Traefik). This particular part of the project has now been scrapped and removed from Phase 2's targets. This decision was taken purely because TLS Termination does not provide any massive benefit in the project's current form.
 
-Given that access outwith the LAN is handled by Tailscale and is encrypted via wireguard, combined with the fact that connections via the LAN are reasonably private and the applications are not publicy exposed while also considering that the only viable options to implement TLS termination include either using a private CA (which would result in any device trying to access an application requiring a CA cert to be installed) or paying out of pocket for a privately owned domain, the additional effort and friction makes this an unattractive addition. 
+Given that access outwith the LAN is handled by Tailscale and is encrypted via wireguard, combined with the fact that connections via the LAN are reasonably private and the applications are not publicy exposed while also considering that the only viable options to implement TLS termination include either using a private CA (which would result in any device trying to access an application requiring a CA cert to be installed) or paying out of pocket for a privately owned domain, the additional effort and friction makes this an unattractive addition.
 
-It's likely that in future I will configure TLS termination using a private CA for one single application that I only intend to interact with via a browser on my workstation, which would keep the scope really small while allowing me to learn and implement a core feature of this kind of platform. 
+It's likely that in future I will configure TLS termination using a private CA for one single application that I only intend to interact with via a browser on my workstation, which would keep the scope really small while allowing me to learn and implement a core feature of this kind of platform.

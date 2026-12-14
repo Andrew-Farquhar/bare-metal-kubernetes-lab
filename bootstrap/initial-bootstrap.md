@@ -1,6 +1,6 @@
 # Node Preparation
 
-Note: File naming conventions in this document are not inline with the current YAML files in this repository. 
+Note: File naming conventions in this document are not inline with the current YAML files in this repository.
 
 The following preparation was performed on each Kubernetes node.
 

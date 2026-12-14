@@ -40,7 +40,7 @@ The PVC was initially created with a smaller capacity at ~ 15Gi and then expande
 
 ### Media
 
-- **Storage location:** NAS 
+- **Storage location:** NAS
 - **Filesystem:** ZFS
 - **Access method:** NFS
 - **PersistentVolumeClaim:** `nas-media-pvc`
@@ -96,4 +96,3 @@ Plex server has been configured to scan the media library at 15 minute intervals
 Plex is now running in Kubernetes, with application state stored on Longhorn and media retained on the NAS.
 
 The migration preserved the existing Plex server configuration and libraries, and playback continued to work from existing clients. The previous Docker deployment remains stopped on the NAS in case rollback is required (deleted as of 27/10/2026).
-

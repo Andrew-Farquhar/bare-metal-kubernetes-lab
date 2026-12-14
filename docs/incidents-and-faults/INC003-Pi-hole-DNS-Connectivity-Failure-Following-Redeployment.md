@@ -27,7 +27,7 @@ Once the change was applied to adjust the values file for Pi-Hole (not related t
 
 ## Root Cause
 
-Due to the default value for `externalTrafficPolicy` being set to `Local` by the Helm chart used to install Pi-Hole. However, 3 of the nodes in cluster (the control-plane + workers) hold a label `node.kubernetes.io/exclude-from-external-load-balancers`. 
+Due to the default value for `externalTrafficPolicy` being set to `Local` by the Helm chart used to install Pi-Hole. However, 3 of the nodes in cluster (the control-plane + workers) hold a label `node.kubernetes.io/exclude-from-external-load-balancers`.
 
 The impact of this is that MetalLB cannot advertise the IP address from these nodes and this is compounded by the service preventing traffic being forwarded to Pi-Hole unless the endpoint is local. When the pod was redeployed as part of the upgrade, it was recreated on ```node01``` (previously on ```node05```), leading to the prevention of connectivity between the node advertising the IP and the Pi-Hole pod.
 
@@ -79,7 +79,6 @@ Once applied, a review of the Pi-Hole WebUI showed that DNS queries were now rea
 
 To ensure this setting persisted, the ```values.yaml``` for Pi-Hole was edited to include this and another Helm upgrade was carried out. Given that the current configuration matched the updated values, Helm did not redeploy Pi-Hole.
 
-
 ## Lessons Learned
 
 - Layered troubleshooting: Learned the importance of checking the pod and Service first, then expanding the investigation to endpoints, external connectivity, MetalLB and node configuration when the initial checks appeared healthy.
@@ -89,4 +88,3 @@ To ensure this setting persisted, the ```values.yaml``` for Pi-Hole was edited t
 - Configuration and node topology: Learned how Kubernetes node configuration and Service settings can interact to produce unexpected behaviour, even when the application itself is healthy.
 
 - Following evidence: The investigation demonstrated how individual command outputs and observations can be used together to narrow down a problem and identify a suitable corrective action.
-

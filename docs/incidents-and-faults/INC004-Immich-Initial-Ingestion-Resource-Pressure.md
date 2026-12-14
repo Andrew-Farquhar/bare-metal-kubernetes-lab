@@ -22,7 +22,6 @@ During the initial ingestion of media (photos and videos) from the first client 
 - Database and other key Immich components showed healthy. All other nodes in cluster also healthy at time of investigation.
 - Immich default Helm values and custom values used to deploy Immich compared, identified that no resource requests or limits in place.
 
-
 ## Resolution
 
 - Resource requests and limits adjusted. Initially only for Immich. CPU requests set to 2.5 for both Immich server and Immich Machine Learning components to ensure scheduler always attempts to schedule on separate nodes and reduces quantity of neighbouring pods on nodes hosting these components without setting nodeAffinity or nodeSelector rules.
@@ -42,4 +41,3 @@ During the initial ingestion of media (photos and videos) from the first client 
 - Up to this point no resource allocations were made for any applications on the cluster. This lead to all apps being scheduled to a single node.
 - Resource requests play an important role in how Kubernetes schedules workloads. By setting appropriate CPU requests, the scheduler was able to distribute the Immich Server and Machine Learning components across separate nodes without requiring explicit node affinity or node selectors.
 - Optional application functionality such as video transcoding, can introduce additional resource demands. Disabling functionality that wasn't required for the intended use case helped reduce pressure on the cluster.
-

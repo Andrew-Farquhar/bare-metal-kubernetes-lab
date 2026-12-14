@@ -9,11 +9,13 @@ The aim is to allow for stateful pods to move between nodes without being tied t
 ## Storage Architecture
 
 Longhorn management components are currently running on:
+
 - node01
 - node04
 - node05
 
 Longhorn storage is only provided by:
+
 - node04
 - node05
 
@@ -113,6 +115,7 @@ Both storage nodes reported a healthy default disk.
 Node01 had no Longhorn storage disk configured.
 
 ## Testing Persistent Storage
+
 Testing Persistent Storage
 
 A 1 GiB PVC was created to test the Longhorn storage.
@@ -173,6 +176,7 @@ Before the Pod mounted the volume, the Longhorn volume existed but was detached.
 Once the Pod started using the PVC, Longhorn attached the volume to node04 and started the Longhorn engine.
 
 The volume then showed:
+
 ```
 STATE       attached
 ROBUSTNESS  healthy
@@ -180,6 +184,7 @@ NODE        node04
 ```
 
 Both replicas were running:
+
 ```
 node04   running
 node05   running
@@ -227,6 +232,7 @@ Node05 was then powered back on.
 Once the node returned to the cluster, Longhorn detected the storage node and recovered the replica.
 
 The final state showed:
+
 ```
 STATE       attached
 ROBUSTNESS  healthy
@@ -234,6 +240,7 @@ NODE        node04
 ```
 
 Both replicas were running again:
+
 ```
 node04   running
 node05   running
@@ -271,6 +278,7 @@ The cluster currently has two independent copies of Longhorn volume data across 
 Longhorn management components are currently present on node01, node04 and node05. Management components may later be spread across the remaining control-plane nodes after resource utilisation has been assessed.
 
 # Lessons Learned
+
 - Longhorn storage and Longhorn management are separate concepts.
 - A node can run Longhorn management components without providing storage.
 - PVCs request storage from Kubernetes; the Longhorn CSI driver handles the connection between Kubernetes storage objects and Longhorn volumes.
