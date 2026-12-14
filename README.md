@@ -130,7 +130,7 @@ Phase 4 - Automation
 - [ ] Ansible playbooks for node preparation (Debian config, containerd, kubeadm packages, kernel modules and sysctls)
 - [ ] Ansible for Keepalived, HAProxy and the control-plane and worker joins
 - [ ] GitOps (Flux or Argo CD) for everything under `components/`
-- [ ] CI checks on the repository (YAML lint, manifest validation, Markdown links)
+- [x] CI checks on the repository (YAML lint, manifest validation, Markdown links)
 - [ ] Rebuild test: wipe a node, reprovision it from the playbooks, rejoin it and confirm it recovers
 - [ ] Evaluate where Terraform fits, if anywhere
 
