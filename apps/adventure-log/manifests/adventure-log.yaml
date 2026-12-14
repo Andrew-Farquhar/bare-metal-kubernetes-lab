@@ -75,6 +75,13 @@ spec:
               command: ["pg_isready", "-U", "adventure", "-d", "database"]
             initialDelaySeconds: 10
             periodSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 250Mi
+            limites:
+              cpu: 300m
+              memory: 500Mi
       volumes:
         - name: db-data
           persistentVolumeClaim:
@@ -139,6 +146,13 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 250Mi
+            limits:
+              cpu: 300m
+              memory: 500Mi
       volumes:
         - name: media
           persistentVolumeClaim:
