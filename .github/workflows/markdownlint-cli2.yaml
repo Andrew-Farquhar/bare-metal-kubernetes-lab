@@ -1,0 +1,50 @@
+name: Validate Markdown
+
+on:
+  workflow_call:
+    secrets:
+      GH_PAT:
+        required: true
+  workflow_dispatch:
+
+jobs:
+  markdownlint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install markdownlint-cli2
+        run: npm install --global markdownlint-cli2
+
+      - name: Fix Markdown
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only --diff-filter=d "$BASE"...HEAD -- '*.md' |
+            xargs -r markdownlint-cli2 --fix --config .markdownlint-cli2.yaml
+
+      - name: Commit Markdown fixes
+        run: |
+          if git diff --quiet; then
+            echo "No Markdown fixes required."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add '*.md'
+          git commit -m "docs: apply markdown lint fixes"
+          git push
