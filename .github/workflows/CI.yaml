@@ -14,6 +14,7 @@ jobs:
     outputs:
       yaml: ${{ steps.filter.outputs.yaml }}
       manifests: ${{ steps.filter.outputs.manifests }}
+      markdown: ${{ steps.filter.outputs.markdown }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
@@ -26,6 +27,8 @@ jobs:
             manifests:
               - 'apps/*/manifests/**'
               - 'components/*/manifests/**'
+            markdown:
+              - '**/*.md'
 
   # YAML linting
   yaml-lint:
@@ -38,3 +41,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.manifests == 'true'
     uses: ./.github/workflows/kubeconform.yaml
+
+  markdownlint-cli2:
+    needs: changes
+    if: needs.changes.outputs.markdown == 'true'
+    uses: ./.github/workflows/markdownlint-cli2.yaml
