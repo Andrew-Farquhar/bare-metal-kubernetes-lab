@@ -33,7 +33,6 @@ These addresses were selected because they sit outside the router's DHCP address
 
 The Kubernetes API VIP (`192.168.1.240`) is excluded because it is managed separately using Keepalived and HAProxy outwith Kubernetes.
 
-
 ### Service Integration
 
 MetalLB integrates with Kubernetes Services of type `LoadBalancer`. When a Service requests an external IP address from the configured pool, MetalLB allocates an available address and advertises it on the LAN.
@@ -59,5 +58,5 @@ Application connectivity was then tested through the assigned IP address using t
 
 ## References
 
-* https://metallb.io/installation/
-* https://metallb.io/configuration/
+* <https://metallb.io/installation/>
+* <https://metallb.io/configuration/>

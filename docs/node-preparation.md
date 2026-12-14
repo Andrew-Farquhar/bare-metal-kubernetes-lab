@@ -1,10 +1,12 @@
 # Hardware
+
 - Dell OptiPlex 9020M
 - Intel i5-4590T
 - 8GB RAM
 - 128GB SATA SSD
 
 # Operating system
+
 - Debian 13
 - Headless installation
 - SSH server
@@ -12,6 +14,7 @@
 - Single filesystem partition
 
 # Configuration
+
 - Hostnames: node01–node05
 - Administrative user: kube
 - SSH enabled

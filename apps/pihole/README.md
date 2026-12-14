@@ -23,14 +23,14 @@ To install and configure Pi-Hole using a helm chart, the helm chart was added to
 
 DNS and Web-UI traffic were separated using Traefik and MetalLB. Having MetalLB provide a separate IP to be advertised specifically for DNS traffic lets Pi-Hole have access to the IP's port 53 for UDP and TCP traffic to be queried directly by devices on the Network. Also allows for DNS to be indepently available of the WebUI.
 
-The WebUI's traffic can be routed through Traefik, keeping it consistent with other applications in the apps namespace and allowing for a local DNS record to be created. 
+The WebUI's traffic can be routed through Traefik, keeping it consistent with other applications in the apps namespace and allowing for a local DNS record to be created.
 
 ## Storage
 
 - **StorageClass:** ```Longhorn```
 - **Persistent volume size:** ```1Gi```
 
-Persistent storage applied to host Pi-Hole's gravity database and generally allow for application data to survive pod recreation/movement. 
+Persistent storage applied to host Pi-Hole's gravity database and generally allow for application data to survive pod recreation/movement.
 
 ## Configuration
 
@@ -48,7 +48,7 @@ Describe the tests performed to confirm the deployment was working.
 
 - DNS resolution test: From another LAN device, ran ```dig@192.168.1.243 google.com``` to directly query the new Pi-Hole instance. Returned successfully.
 
-- Web interface access:  The web interface was accessible through pihole.home 
+- Web interface access:  The web interface was accessible through pihole.home
 
 - Client migration: The Pi-Hole Query Log showed DNS queries arriving immediately, however, a previous instance of Pi-Hole running in docker on a NAS was left up for 48 hours to allow for clients to migrate to the new service following DHCP lease renewals.
 

@@ -4,9 +4,9 @@
 
 Immich is a self-hosted photo and video management platform. I sought to deploy this into the existing Kubernetes homelab rather than continuing to rely on externally hosted photo management services (iCloud at the time of deployment).
 
-The deployment was an opportunity to experience deploying an application that required a suite of components to operate, with one important component being a Postgres Database instance. This allowed for some exploration of the CloudNativePG tool. 
+The deployment was an opportunity to experience deploying an application that required a suite of components to operate, with one important component being a Postgres Database instance. This allowed for some exploration of the CloudNativePG tool.
 
-The deployment also makes use of pre-existing infrastructure in the way of Longhorn to back stateful pods and the NAS for bulk storage. 
+The deployment also makes use of pre-existing infrastructure in the way of Longhorn to back stateful pods and the NAS for bulk storage.
 
 The aim was to keep the deployment as straightforward as possible.
 
@@ -34,7 +34,7 @@ Immich reuses the same persistentVolume and persistentVolumeClaim configuration 
 
 ## PostgreSQL
 
-Decision: Use CloudNativePG (CNPG) to manage PostgreSQL separately from the Immich Helm deployment. 
+Decision: Use CloudNativePG (CNPG) to manage PostgreSQL separately from the Immich Helm deployment.
 
 The database runs as a single-instance CNPG cluster, with it's persistent volume provisioned via Longhorn.
 
@@ -58,19 +58,19 @@ The approach taken was to use a single database instance and single application 
 
 ## Database Backups
 
-Immich creates it's own Database backups with a user defined retention policy. Immich stores these backups in the same PV that the media is stored on. For additional redundancy these are being exported to a second pool on the NAS via a daily cronjob. 
+Immich creates it's own Database backups with a user defined retention policy. Immich stores these backups in the same PV that the media is stored on. For additional redundancy these are being exported to a second pool on the NAS via a daily cronjob.
 
 ## Deployment
 
 # 1. Install CloudNativePG
 
-The CNPG operator was installed using Helm. 
+The CNPG operator was installed using Helm.
 
 - Chart: cloudnative-pg/cloudnative-pg
 - Chart version: 0.29.1
 - Namespace: cnpg-system
 
-The operator is managing the PostgreSQL resources via Kubernetes custom resource definitions. No custom values were required when installing the chart at all. 
+The operator is managing the PostgreSQL resources via Kubernetes custom resource definitions. No custom values were required when installing the chart at all.
 
 # 2. Provision PostgreSQL
 

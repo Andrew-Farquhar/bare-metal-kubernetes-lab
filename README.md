@@ -4,7 +4,7 @@ A bare-metal kubernetes homelab built from Dell OptiPlex Micro systems focused o
 
 # Project Goals
 
-The aim of the project is to build and operate a small, production inspired Kubernetes environment from the ground up. 
+The aim of the project is to build and operate a small, production inspired Kubernetes environment from the ground up.
 
 The initial implementation will prioritise understanding the mechanics of the individual components rather than hiding complexity behind pre-built distributions or automation (although this may be implemented in later iterations of the project).
 
@@ -18,7 +18,7 @@ The initial implementation will prioritise understanding the mechanics of the in
 - Service discovery and application networking
 - Monitoring and observability
 - Failure recovery and cluster maintenance
-- Documentation and version control 
+- Documentation and version control
 - Automation (introduced once underlying systems are confidently administered and understood)
 
 # Hardware

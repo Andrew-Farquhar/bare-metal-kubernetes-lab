@@ -23,12 +23,9 @@ The IPv4 forwarding configuration was the issue that caused `kubeadm init` to ab
 
 Therefore, the IPv4 forwarding error was the immediate cause of the failed bootstrap while the containerd/CRI warning was a separate compatibility issue that was subsequently addressed.
 
-
 ---
 
 ## Bootstrap Sequence
-
-
 
 The initial kubeadm init was attempted on node01 after the required Kubernetes packages and containerd had been installed.
 
@@ -45,6 +42,7 @@ The containerd warning was then investigated and the decision was taken to upgra
 After the containerd upgrade, its configuration was regenerated and the service restarted.
 
 kubeadm init was then retried and completed successfully, with the first control-plane on node01 fully initialised.
+
 ## Resolution
 
 ### 1. IPv4 Forwarding
