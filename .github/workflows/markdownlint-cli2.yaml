@@ -28,23 +28,7 @@ jobs:
       - name: Install markdownlint-cli2
         run: npm install --global markdownlint-cli2
 
-      - name: Fix Markdown
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+      - name: Validate Markdown
         run: |
           git diff --name-only --diff-filter=d "$BASE"...HEAD -- '*.md' |
-            xargs -r markdownlint-cli2 --fix --config .markdownlint-cli2.yaml
-
-      - name: Commit Markdown fixes
-        run: |
-          if git diff --quiet; then
-            echo "No Markdown fixes required."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add '*.md'
-          git commit -m "docs: apply markdown lint fixes"
-          git push
+            xargs -r markdownlint-cli2 --config .markdownlint-cli2.yaml
