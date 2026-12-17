@@ -24,3 +24,8 @@
 
 - Deployed using manifests written manually, based mostly on docker compose files found on the Paperless-ngx github. Full write-up of deployment is available here - ```apps/paperless-ngx/README.md```
 - Self-hosted document storage and organization platform.
+
+# Adventure Log:
+
+- Deployed using template kubernetes manifest provided by Application devs simply tuned/tailored to the homelab environment
+- Self-hosted map and trip planner
