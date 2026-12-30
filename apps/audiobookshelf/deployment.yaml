@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: audiobookshelf
+  namespace: apps
+  labels:
+    app: audiobookshelf
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: audiobookshelf
+  template:
+    metadata:
+      labels:
+        app: audiobookshelf
+    spec:
+      containers:
+      - name: audiobookshelf
+        image: ghcr.io/advplyr/audiobookshelf:latest
+        ports:
+        - containerPort: 13378
+        volumeMounts:
+          - name: audio-bs-data
+            mountPath: /config
+          - name: audio-bs-data
+            mountPath: /metadata
+          - name: audio-bs-media
+            mountPath: /audiobooks
+        env:
+          - name: PUID
+            value: "1000"
+          - name: PGID
+            value: "1000"
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+      volumes:
+        - name: audio-bs-data
+          persistentVolumeClaim:
+            - claimName: audio-bs-data-pvc
+        - name: audio-bs-media
+          persistentVolumeClaim:
+            - claimName: audio-bs-media-pvc
