@@ -8,4 +8,4 @@ spec:
     app: audiobookshelf
   ports:
     - port: 13378
-      targetPort: 13378
+      targetPort: 80
