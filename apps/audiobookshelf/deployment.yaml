@@ -32,6 +32,26 @@ spec:
             value: "1000"
           - name: PGID
             value: "1000"
+        startupProbe:
+          httpGet:
+            path: /healthcheck
+            port: 13378
+          periodSeconds: 10
+          failureThreshold: 30
+        livenessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 13378
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 13378
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
         resources:
           requests:
             cpu: 500m
@@ -42,7 +62,7 @@ spec:
       volumes:
         - name: audio-bs-data
           persistentVolumeClaim:
-            - claimName: audio-bs-data-pvc
+            claimName: audio-bs-data-pvc
         - name: audio-bs-media
           persistentVolumeClaim:
-            - claimName: audio-bs-media-pvc
+            claimName: audio-bs-media-pvc
